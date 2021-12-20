@@ -1,0 +1,25 @@
+{
+    "name": "sample",
+    "manager": "me",
+    "tasks": [
+        {
+            "name": "task1",
+            "start": "2021-12-25T18:25:43.511",
+            "end": "2021-12-30T18:25",
+            "category": "category1"
+        },
+        {
+            "name": "task2",
+            "start": "2021-12-25T18:28:43",
+            "end": "2022-01-30",
+            "category": "category1",
+            "progress": 0.8
+        },
+        {
+            "name": "task3",
+            "start": "2021-12-29T05:25:33.511",
+            "end": "2021-12-31T01:25",
+            "category": "category2"
+        }
+    ]
+}
