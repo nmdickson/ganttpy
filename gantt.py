@@ -44,7 +44,7 @@ class Gantt:
         self._fig, self._ax = plt.subplots()
         self._fig.suptitle(self.name)
 
-        N = len(self.tasks)
+        # N = len(self.tasks)
         i = 0
         for task in self.tasks:
 
@@ -64,7 +64,7 @@ class Gantt:
                 for subtask in task.subtasks:
 
                     if subtask.start == task.start:
-                        arw_kw = {'arrowstyle':"-|>"}
+                        arw_kw = {'arrowstyle': "-|>"}
                         self._ax.annotate(
                             "",
                             xytext=(task.start, i),
@@ -73,8 +73,8 @@ class Gantt:
                         )
                     else:
                         arw_kw = {
-                            'arrowstyle':"-|>", 'fc': 'k',
-                            'connectionstyle':"angle,angleA=90,angleB=0,rad=0"
+                            'arrowstyle': "-|>", 'fc': 'k',
+                            'connectionstyle': "angle,angleA=90,angleB=0,rad=0"
                         }
                         self._ax.annotate(
                             "",
@@ -85,8 +85,8 @@ class Gantt:
 
                     subtask._add_bar(self._ax, i, fc=colour)
                     i -= 1
-
-            i -= 1
+            else:
+                i -= 1
 
         if today:
             self._ax.axvline(datetime.datetime.now(), c='r')
@@ -158,7 +158,7 @@ class Task:
                 sub.setdefault('category', self.category)
 
                 st = Task(sub)
-                
+
                 # error-check that it's contained with this parent
                 if st.start < self.start:
                     mssg = f"Subtask {st} starts before parent task {self}"
@@ -228,7 +228,6 @@ class Descriptor:
             print('CURENTLY SHOWN, REMOVE IT')
             self.cur_shown.remove(task)
 
-
         else:
             print('NOT YET SHOWN, ADD IT')
             self.cur_shown.add(task)
@@ -240,7 +239,6 @@ class Descriptor:
             props = dict(ec='k', fc='gray', alpha=0.5)
             rect.axes.text(x, y, text, fontsize=14,
                            verticalalignment='top', bbox=props, wrap=True)
-
 
         # ind = event.ind[0]
         # ax = event.artist.axes
